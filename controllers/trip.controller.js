@@ -15,6 +15,28 @@ exports.createTrip = async (req,res)=>{
  res.json({ message:"Trip created" });
 };
 
+exports.updateTrip = async (req, res) => {
+ const { tripId } = req.params;
+ const updates = req.body;
+ const { error } = await supabase.from("trips").update(updates).eq("id", tripId);
+ if (error) return res.status(400).json({ error: error.message });
+ res.json({ message: "Trip updated" });
+};
+
+exports.getTrip = async (req, res) => {
+ const { tripId } = req.params;
+ const { data, error } = await supabase.from("trips").select("*").eq("id", tripId).single();
+ if (error) return res.status(400).json({ error: error.message });
+ res.json(data);
+};
+
+exports.deleteTrip = async (req, res) => {
+ const { tripId } = req.params;
+ const { error } = await supabase.from("trips").delete().eq("id", tripId);
+ if (error) return res.status(400).json({ error: error.message });
+ res.json({ message: "Trip deleted" });
+};
+
 exports.endTrip = async (req,res)=>{
  const { tripId } = req.params;
  const { data:trip } = await supabase.from("trips").select("*").eq("id",tripId).single();

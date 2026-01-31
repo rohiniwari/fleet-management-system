@@ -13,4 +13,4 @@ app.use("/analytics", require("./routes/analytics.routes"));
 
 app.use(require("./middlewares/notFound"));
 
-app.listen(process.env.PORT, () => console.log("Server running"));
+app.listen(process.env.PORT || 3001, '0.0.0.0', () => console.log(`Server running on port ${process.env.PORT || 3001}`));
